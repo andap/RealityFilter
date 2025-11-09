@@ -10,28 +10,26 @@ window.filters.push({
 
         // ---------- Apply filter --------- //
 		for (var i = 0; i < data.length; i += 4) {
-			var red = data[i],
-                green = data[i + 1],
-                blue = data[i + 2],
-                luminance = ((red * 299) + (green * 587) + (blue * 114)) / 1000; // Gives a value from 0 - 255
+			var red = data[i];
+            var green = data[i + 1];
+            var blue = data[i + 2];
 
+            // Calculate luminance (perceived brightness)
+            var luminance = (red * 0.299) + (green * 0.587) + (blue * 0.114);
+
+            // Convert to three-tone black and white
+            var grayValue;
             if (luminance > 175) {
-                red = 255;
-                green = 255;
-                blue = 255;
-            } else if (luminance >= 100 && luminance <= 175) {
-                red = 190;
-                green = 190;
-                blue = 190;
-            } else if (luminance < 100) {
-                red = 0;
-                green = 0;
-                blue = 0;
+                grayValue = 255;  // Bright areas
+            } else if (luminance >= 100) {
+                grayValue = 190;  // Mid-tones
+            } else {
+                grayValue = 0;    // Dark areas
             }
 
-            data[i] = red;
-            data[i+1] = green;
-            data[i+2] = blue;
+            data[i] = grayValue;
+            data[i + 1] = grayValue;
+            data[i + 2] = grayValue;
 		}
 
 
